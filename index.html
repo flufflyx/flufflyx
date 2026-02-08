@@ -217,6 +217,9 @@
     const app = document.getElementById("app");
     const noBtn = document.getElementById("no");
     const yesBtn = document.getElementById("yes");
+    let hoverCount = 0;
+    const MAX_ESCAPES = 2;
+
 
     const herName = ""; // например: "Аня"
     const namePart = herName ? `, ${herName}` : "";
@@ -242,26 +245,42 @@
     const phrases = ["Подумай ещё", "Ты уверена?", "Эй!", "Нееет 🙃"];
 
     function moveNo(){
-      // ВАЖНО: сначала убираем translate, иначе rect может быть странным
-      noBtn.style.transform = "translate(0,0)";
+  hoverCount++;
 
-      const padding = 18;
-      const rect = noBtn.getBoundingClientRect();
+  // После 2 убеганий — разрешаем нажать
+  if (hoverCount > MAX_ESCAPES) {
+    noBtn.textContent = "Ладно… нажми 😳";
+    noBtn.style.transform = "scale(1.05)";
+    noBtn.style.filter = "brightness(1.1)";
+    return; // БОЛЬШЕ НЕ УБЕГАЕТ
+  }
 
-      const maxX = window.innerWidth  - rect.width  - padding;
-      const maxY = window.innerHeight - rect.height - padding;
+  noBtn.style.transform = "translate(0,0)";
 
-      // диапазон: [padding, maxX] и [padding, maxY]
-      let x = padding + Math.random() * (maxX - padding);
-      let y = padding + Math.random() * (maxY - padding);
+  const padding = 18;
+  const rect = noBtn.getBoundingClientRect();
 
-      x = clamp(x, padding, maxX);
-      y = clamp(y, padding, maxY);
+  const maxX = window.innerWidth  - rect.width  - padding;
+  const maxY = window.innerHeight - rect.height - padding;
 
-      noBtn.style.left = x + "px";
-      noBtn.style.top  = y + "px";
+  let x = padding + Math.random() * (maxX - padding);
+  let y = padding + Math.random() * (maxY - padding);
 
-      noBtn.textContent = phrases[Math.floor(Math.random()*phrases.length)];
+  x = Math.max(padding, Math.min(maxX, x));
+  y = Math.max(padding, Math.min(maxY, y));
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top  = y + "px";
+
+  const phrases = [
+    "Не туда 😏",
+    "Эй!",
+    "Подумай ещё",
+    "Почти поймала 😈"
+  ];
+  noBtn.textContent = phrases[Math.floor(Math.random()*phrases.length)];
+}
+
     }
 
     // Инициализация: ставим "Нет" чуть ниже центра

@@ -219,9 +219,13 @@
     const yesBtn = document.getElementById("yes");
     let hoverCount = 0;
     const MAX_ESCAPES = 2;
+    let escapesLeft = 2;       // убегает 2 раза, на 3-й — стоим
+    let noUnlocked = false;    // флаг "можно нажать"
+    let lastMoveAt = 0;        // анти-дребезг
 
 
-    const herName = ""; // например: "Аня"
+
+    const herName = "настя"; // например: "Аня"
     const namePart = herName ? `, ${herName}` : "";
 
     // Сердечки на фоне
@@ -245,16 +249,27 @@
     const phrases = ["Подумай ещё", "Ты уверена?", "Эй!", "Нееет 🙃"];
 
     function moveNo(){
-  hoverCount++;
+  const now = Date.now();
+  if (now - lastMoveAt < 250) return; // анти-дребезг
+  lastMoveAt = now;
 
-  // После 2 убеганий — разрешаем нажать
-  if (hoverCount > MAX_ESCAPES) {
+  if (noUnlocked) return;
+
+  if (escapesLeft <= 0) {
+    // Разблокируем: кнопка перестает убегать
+    noUnlocked = true;
     noBtn.textContent = "Ладно… нажми 😳";
-    noBtn.style.transform = "scale(1.05)";
-    noBtn.style.filter = "brightness(1.1)";
-    return; // БОЛЬШЕ НЕ УБЕГАЕТ
+    noBtn.style.transform = "scale(1.06)";
+    noBtn.style.filter = "brightness(1.12)";
+
+    // ВАЖНО: снимаем обработчик, чтобы больше не улетала
+    noBtn.removeEventListener("mouseenter", moveNo);
+    return;
   }
 
+  escapesLeft--;
+
+  // Убираем translate, чтобы корректно считать размер и ставить координаты
   noBtn.style.transform = "translate(0,0)";
 
   const padding = 18;
@@ -263,22 +278,17 @@
   const maxX = window.innerWidth  - rect.width  - padding;
   const maxY = window.innerHeight - rect.height - padding;
 
-  let x = padding + Math.random() * (maxX - padding);
-  let y = padding + Math.random() * (maxY - padding);
-
-  x = Math.max(padding, Math.min(maxX, x));
-  y = Math.max(padding, Math.min(maxY, y));
+  // генерим координаты строго в пределах экрана
+  const x = Math.max(padding, Math.min(maxX, padding + Math.random() * (maxX - padding)));
+  const y = Math.max(padding, Math.min(maxY, padding + Math.random() * (maxY - padding)));
 
   noBtn.style.left = x + "px";
   noBtn.style.top  = y + "px";
 
-  const phrases = [
-    "Не туда 😏",
-    "Эй!",
-    "Подумай ещё",
-    "Почти поймала 😈"
-  ];
-  noBtn.textContent = phrases[Math.floor(Math.random()*phrases.length)];
+  const phrases = ["Не туда 😏", "Эй!", "Подумай ещё", "Почти поймала 😈"];
+  noBtn.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+}
+
 }
 
     }
@@ -292,8 +302,8 @@
     }
     initNo();
 
-    noBtn.addEventListener("mouseover", moveNo);
-    noBtn.addEventListener("mousedown", moveNo); // чтобы тоже "дергался" на попытку клика
+    noBtn.addEventListener("mouseenter", moveNo);
+
 
     // Если всё же кликнули по "Нет"
     noBtn.addEventListener("click", () => {

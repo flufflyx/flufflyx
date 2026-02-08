@@ -7,15 +7,22 @@
 
   <style>
     :root{
-      --glass: rgba(255,255,255,.16);
-      --glass2: rgba(255,255,255,.10);
-      --stroke: rgba(255,255,255,.25);
-      --shadow: 0 18px 60px rgba(0,0,0,.25);
-      --txt: rgba(255,255,255,.92);
+      /* Более читабельная палитра */
+      --bg1:#2b0f2a;
+      --bg2:#1b2a4a;
+      --bg3:#7b1fa2;
+      --card: rgba(10, 12, 20, .62);
+      --card2: rgba(10, 12, 20, .48);
+      --stroke: rgba(255,255,255,.18);
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+
+      --txt: rgba(255,255,255,.94);
       --muted: rgba(255,255,255,.78);
+      --hint: rgba(255,255,255,.70);
     }
 
     *{box-sizing:border-box}
+
     body{
       margin:0;
       height:100vh;
@@ -26,21 +33,19 @@
       align-items:center;
       justify-content:center;
 
-      /* Красивый живой фон */
       background:
-        radial-gradient(1200px 800px at 15% 20%, rgba(255,155,205,.95), transparent 60%),
-        radial-gradient(900px 700px at 80% 30%, rgba(140,190,255,.85), transparent 55%),
-        radial-gradient(900px 900px at 50% 85%, rgba(255,225,140,.60), transparent 55%),
-        linear-gradient(135deg, #ff5fa2, #7a5cff 55%, #2fd4ff);
-      animation: bgShift 10s ease-in-out infinite alternate;
+        radial-gradient(1000px 650px at 20% 20%, rgba(255,64,129,.45), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(64,156,255,.35), transparent 55%),
+        radial-gradient(900px 900px at 50% 88%, rgba(255,214,64,.20), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg3) 55%, var(--bg2));
+      animation: bgShift 12s ease-in-out infinite alternate;
     }
 
     @keyframes bgShift{
-      0%{ filter:hue-rotate(0deg) saturate(110%); transform:scale(1) }
-      100%{ filter:hue-rotate(10deg) saturate(120%); transform:scale(1.02) }
+      0%{ filter:hue-rotate(0deg) saturate(105%); transform:scale(1) }
+      100%{ filter:hue-rotate(8deg) saturate(112%); transform:scale(1.01) }
     }
 
-    /* Лёгкая «пыль/боке» */
     .grain{
       position:fixed; inset:0;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
@@ -53,19 +58,19 @@
       position:relative;
       width:min(560px, 92vw);
       padding:22px;
+      z-index: 2;
     }
 
     .card{
       position:relative;
       padding:28px 22px 22px;
       border-radius:26px;
-      background: linear-gradient(180deg, var(--glass), var(--glass2));
+      background: linear-gradient(180deg, var(--card), var(--card2));
       border:1px solid var(--stroke);
       box-shadow: var(--shadow);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       overflow:hidden;
-      transform: translateY(0);
       animation: float 5s ease-in-out infinite;
     }
 
@@ -75,12 +80,13 @@
     }
 
     .shine{
-      position:absolute; inset:-120px -120px auto auto;
-      width:280px; height:280px;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.65), transparent 60%);
+      position:absolute; inset:-140px -140px auto auto;
+      width:320px; height:320px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 60%);
       transform: rotate(25deg);
-      opacity:.35;
+      opacity:.55;
       filter: blur(2px);
+      pointer-events:none;
     }
 
     h1{
@@ -88,7 +94,7 @@
       font-size: 30px;
       line-height:1.15;
       letter-spacing:.2px;
-      text-shadow: 0 10px 30px rgba(0,0,0,.25);
+      text-shadow: 0 10px 30px rgba(0,0,0,.45);
     }
 
     p{
@@ -96,6 +102,7 @@
       color: var(--muted);
       font-size: 16px;
       line-height:1.5;
+      text-shadow: 0 8px 20px rgba(0,0,0,.35);
     }
 
     .btns{
@@ -111,28 +118,30 @@
       cursor:pointer;
       padding: 14px 18px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       border-radius: 999px;
       color: white;
       transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
-      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      box-shadow: 0 14px 32px rgba(0,0,0,.38);
       user-select:none;
       -webkit-tap-highlight-color: transparent;
     }
-
+    button:hover{ filter:brightness(1.05) }
     button:active{ transform: scale(.98) }
 
     #yes{
-      background: linear-gradient(135deg, #37d67a, #14b86a);
+      background: linear-gradient(135deg, #2ee38a, #12b76a);
     }
-    #yes:hover{ filter:brightness(1.05) }
 
+    /* КНОПКА НЕТ — ВАЖНО: fixed + z-index */
     #no{
-      background: linear-gradient(135deg, #ff4d6d, #d81b60);
-      position:fixed; /* чтобы убегал по экрану */
+      background: linear-gradient(135deg, #ff3b6b, #c2185b);
+      position:fixed;
       left: 50%;
       top: 60%;
       transform: translate(-50%,-50%);
+      z-index: 10; /* поверх всего */
+      will-change: left, top;
     }
 
     .pulseHeart{
@@ -144,24 +153,21 @@
       50%{ transform: scale(1.12) }
     }
 
-    /* Плавные переходы экранов */
-    .fadeIn{
-      animation: fadeIn .35s ease both;
-    }
+    .fadeIn{ animation: fadeIn .35s ease both; }
     @keyframes fadeIn{
       from{ opacity:0; transform: translateY(8px) }
       to{ opacity:1; transform: translateY(0) }
     }
 
-    /* Падающие сердечки */
     .heart{
       position: fixed;
       top: -40px;
       font-size: 18px;
       opacity: .85;
-      filter: drop-shadow(0 6px 14px rgba(0,0,0,.25));
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,.45));
       animation: fall linear forwards;
       pointer-events:none;
+      z-index: 1;
     }
     @keyframes fall{
       to{
@@ -170,16 +176,16 @@
       }
     }
 
-    /* Мини-надпись */
     .hint{
       margin-top: 10px;
       font-size: 12px;
-      opacity:.8;
+      color: var(--hint);
+      text-shadow: 0 8px 18px rgba(0,0,0,.45);
     }
 
-    /* Чтобы на телефоне кнопка "Нет" не улетала под палец */
     @media (max-width: 520px){
       #no{ top: 70%; }
+      h1{ font-size: 26px; }
     }
   </style>
 </head>
@@ -193,11 +199,10 @@
 
       <div id="app" class="fadeIn">
         <h1>Ты будешь моей валентинкой? <span class="pulseHeart">💖</span></h1>
-        <p>Я подготовил маленький сюрприз… и да, тут есть подвох </p>
+        <p>Я подготовил маленький сюрприз… и да, тут есть подвох 😄</p>
 
         <div class="btns">
           <button id="yes">Да ❤️</button>
-          <button id="no">Нет 😐</button>
         </div>
 
         <div class="hint">подсказка: «нет» тут ведёт себя подозрительно</div>
@@ -205,13 +210,15 @@
     </div>
   </div>
 
+  <!-- Кнопка "Нет" вынесена отдельно, чтобы не пряталась/не ломалась от innerHTML -->
+  <button id="no">Нет 😐</button>
+
   <script>
     const app = document.getElementById("app");
     const noBtn = document.getElementById("no");
     const yesBtn = document.getElementById("yes");
 
-    // Можно вписать имя девушки:
-    const herName = ""; // например: "Маша"
+    const herName = ""; // например: "Аня"
     const namePart = herName ? `, ${herName}` : "";
 
     // Сердечки на фоне
@@ -229,42 +236,60 @@
     }
     setInterval(spawnHeart, 350);
 
-    // Убегающая кнопка "Нет"
-    const phrases = ["Подумай ещё", "Ты уверена?", "Эй!", "Нееет 🙃"];
-    function moveNo(){
-      const padding = 16;
-      const btnRect = noBtn.getBoundingClientRect();
-      const maxX = window.innerWidth - btnRect.width - padding;
-      const maxY = window.innerHeight - btnRect.height - padding;
+    // Безопасное ограничение координат (чтобы НЕ пропадала)
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
 
-      // Генерим координаты, чтобы не улетал слишком близко к краям
-      const x = padding + Math.random() * maxX;
-      const y = padding + Math.random() * maxY;
+    const phrases = ["Подумай ещё", "Ты уверена?", "Эй!", "Нееет 🙃"];
+
+    function moveNo(){
+      // ВАЖНО: сначала убираем translate, иначе rect может быть странным
+      noBtn.style.transform = "translate(0,0)";
+
+      const padding = 18;
+      const rect = noBtn.getBoundingClientRect();
+
+      const maxX = window.innerWidth  - rect.width  - padding;
+      const maxY = window.innerHeight - rect.height - padding;
+
+      // диапазон: [padding, maxX] и [padding, maxY]
+      let x = padding + Math.random() * (maxX - padding);
+      let y = padding + Math.random() * (maxY - padding);
+
+      x = clamp(x, padding, maxX);
+      y = clamp(y, padding, maxY);
 
       noBtn.style.left = x + "px";
       noBtn.style.top  = y + "px";
-      noBtn.style.transform = "translate(0,0)";
 
       noBtn.textContent = phrases[Math.floor(Math.random()*phrases.length)];
     }
 
-    noBtn.addEventListener("mouseover", moveNo);
-    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNo(); }, {passive:false});
+    // Инициализация: ставим "Нет" чуть ниже центра
+    function initNo(){
+      noBtn.style.left = "50%";
+      noBtn.style.top  = "60%";
+      noBtn.style.transform = "translate(-50%,-50%)";
+      noBtn.textContent = "Нет 😐";
+    }
+    initNo();
 
-    // Если всё же нажали "Нет" (редко, но возможно)
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("mousedown", moveNo); // чтобы тоже "дергался" на попытку клика
+
+    // Если всё же кликнули по "Нет"
     noBtn.addEventListener("click", () => {
       app.classList.remove("fadeIn"); void app.offsetWidth; app.classList.add("fadeIn");
 
       app.innerHTML = `
-        <h1>серьёзно? 😳</h1>
-        <p>Ты правда нажала «нет»${namePart}?<br>Мне нужно кое-что уточнить…</p>
+        <h1>серьёзно?</h1>
+        <p>Ты правда нажала «нет»${namePart}?<br>мне нужно кое-что уточнить</p>
       `;
 
       setTimeout(() => {
         app.classList.remove("fadeIn"); void app.offsetWidth; app.classList.add("fadeIn");
         app.innerHTML = `
           <h1>😂😂😂</h1>
-          <p>Ахахаха! Ты реально думала, что у тебя есть выбор?</p>
+          <p>ахахаха ты реально думала, что у тебя есть выбор?</p>
         `;
       }, 1500);
 
@@ -298,12 +323,15 @@
           <h1>💞</h1>
           <p>Ты — мой лучший выбор.<br>Спасибо, что ты есть 🥹</p>
           <div class="btns">
-            <button id="again2">Повторить 😄</button>
+            <button id="again2">Повторить</button>
           </div>
         `;
         document.getElementById("again2").onclick = () => location.reload();
       };
     });
+
+    // Если меняется размер окна — возвращаем "Нет" в нормальную позицию
+    window.addEventListener("resize", initNo);
   </script>
 </body>
 </html>
